@@ -6,7 +6,8 @@ function storageReady(file,basename,env=process.env){
   const parent=path.dirname(file);
   if(!fs.statSync(parent).isDirectory()||fs.realpathSync(parent)!==path.resolve(parent))return false;
   if(env.RAILWAY_PROJECT_ID||env.RAILWAY_ENVIRONMENT_ID||env.RAILWAY_VOLUME_MOUNT_PATH){if(env.RAILWAY_VOLUME_MOUNT_PATH!=='/data'||parent!=='/data/caminho'||fs.realpathSync('/data')!=='/data')return false}
-  if(fs.existsSync(file)&&(!fs.lstatSync(file).isFile()||fs.realpathSync(file)!==path.resolve(file)))return false;
+  const stat=fs.lstatSync(file,{throwIfNoEntry:false});
+  if(stat&&(!stat.isFile()||fs.realpathSync(file)!==path.resolve(file)))return false;
   fs.accessSync(parent,fs.constants.W_OK);if(fs.existsSync(file))fs.accessSync(file,fs.constants.R_OK|fs.constants.W_OK);
   return true;
  }catch{return false}
