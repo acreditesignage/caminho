@@ -1,8 +1,9 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
+const {storageReady}=require('./storage');
 const GROUPS=new Set(['journeys','ministry','school','prayer','guide','missions','assistant']);
 const UFS=new Set('AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO'.split(' '));
-function configuration(env){const file=env.CAMINHO_COMMUNITY_FILE||'',code=env.CAMINHO_ADMIN_ACCESS||'';let enabled=false;try{enabled=env.CAMINHO_COMMUNITY_ENABLED==='true'&&code.length>=32&&code.length<=200&&path.isAbsolute(file)&&path.basename(file)==='community.json'&&fs.statSync(path.dirname(file)).isDirectory()}catch{}return {enabled,file,code}}
+function configuration(env){const file=env.CAMINHO_COMMUNITY_FILE||'',code=env.CAMINHO_ADMIN_ACCESS||'';let enabled=false;try{enabled=env.CAMINHO_COMMUNITY_ENABLED==='true'&&code.length>=32&&code.length<=200&&storageReady(file,'community.json',env)}catch{}return {enabled,file,code}}
 function sameOrigin(req){try{return req.headers['sec-fetch-site']!=='cross-site'&&(!req.headers.origin||new URL(req.headers.origin).host===req.headers.host)}catch{return false}}
 function secureEqual(a,b){if(typeof a!=='string'||typeof b!=='string'||a.length>200)return false;const hash=s=>crypto.createHash('sha256').update(s).digest();return crypto.timingSafeEqual(hash(a),hash(b))}
 function textField(value,max){return typeof value==='string'&&value.trim().length>0&&value.trim().length<=max&&!/[\u0000-\u001f\u007f]/.test(value)?value.trim():null}

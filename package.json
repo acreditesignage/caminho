@@ -1,11 +1,11 @@
 {
   "name": "caminho-pwa",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "private": true,
   "description": "Evangelismo, discipulado, restauracao e formacao ministerial",
   "scripts": {
     "start": "node launch.js",
-    "test": "node test.js && node test-runtime.js && node test-resources.js && node --check app.js && node --check care.js && node test-care.js && node --check community.js && node test-community.js && node --check accounts.js && node test-accounts.js && node --check launch-ui.js && node test-launch.js"
+    "test": "node test.js && node test-runtime.js && node test-resources.js && node --check app.js && node --check care.js && node test-care.js && node --check community.js && node test-community.js && node --check accounts.js && node test-accounts.js && node --check launch-ui.js && node test-launch.js && node test-bible-server.js"
   },
   "engines": {
     "node": ">=20"

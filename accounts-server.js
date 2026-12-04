@@ -1,10 +1,11 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
+const {storageReady}=require('./storage');
 const ROLES=new Set(['member','leader']);
 const TTL=7*86400000;
 const digest=value=>crypto.createHash('sha256').update(value).digest('hex');
 function eq(a,b){if(typeof a!=='string'||typeof b!=='string'||a.length>200||b.length>200)return false;return crypto.timingSafeEqual(Buffer.from(digest(a),'hex'),Buffer.from(digest(b),'hex'))}
-function config(env){const file=env.CAMINHO_ACCOUNTS_FILE||'',admin=env.CAMINHO_ADMIN_ACCESS||'';let enabled=false;try{enabled=env.CAMINHO_ACCOUNTS_ENABLED==='true'&&admin.length>=32&&admin.length<=200&&path.isAbsolute(file)&&path.basename(file)==='accounts.json'&&fs.statSync(path.dirname(file)).isDirectory();if(enabled)fs.accessSync(path.dirname(file),fs.constants.W_OK)}catch{enabled=false}return {file,admin,enabled}}
+function config(env){const file=env.CAMINHO_ACCOUNTS_FILE||'',admin=env.CAMINHO_ADMIN_ACCESS||'';let enabled=false;try{enabled=env.CAMINHO_ACCOUNTS_ENABLED==='true'&&admin.length>=32&&admin.length<=200&&storageReady(file,'accounts.json',env)}catch{enabled=false}return {file,admin,enabled}}
 function aliasValue(value){if(typeof value!=='string')return null;const s=value.trim();return /^[\p{L}\p{N}][\p{L}\p{N} ._-]{1,39}$/u.test(s)?s:null}
 function validId(value){return typeof value==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value)}
 function validateCounts(value){if(!value||typeof value!=='object'||Array.isArray(value))return null;const limits={journeys:150,school:12,prayer:7};const out={};for(const [k,max] of Object.entries(limits)){if(!Number.isInteger(value[k])||value[k]<0||value[k]>max)return null;out[k]=value[k]}return out}

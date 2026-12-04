@@ -20,3 +20,6 @@ Acesse: https://caminho-production-17980a22.up.railway.app/
 
 ## Limites do lançamento
 Os pilotos de IA, administração, contas e diretório permanecem desativados até a configuração segura de credenciais e armazenamento, revisão de privacidade e teste funcional. Não anunciar recursos ainda desativados como disponíveis. Não cadastrar igrejas fictícias ou publicar dados institucionais sem autorização.
+
+## Infraestrutura de dados (0.8.0)
+Preparar volume persistente pequeno em /data, revisar custos e conferir permissões de /data/caminho. Definir CAMINHO_COMMUNITY_FILE=/data/caminho/community.json e CAMINHO_ACCOUNTS_FILE=/data/caminho/accounts.json. Manter CAMINHO_COMMUNITY_ENABLED, CAMINHO_ACCOUNTS_ENABLED e CAMINHO_AI_ENABLED como false até configurar os respectivos segredos e concluir os testes e revisões. A chave administrativa deve ser criada por meio seguro; nunca incluí-la em commits, documentação ou mensagens públicas.

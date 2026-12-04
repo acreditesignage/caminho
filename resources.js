@@ -13,7 +13,7 @@ function parseBibleRef(ref){
  if(!m)return null;const book=BOOKS.find(b=>fold(b[0])===m[1]);const chapter=Number(m[2]);if(!book||chapter<1||chapter>book[2])return null;
  return {slug:book[1],chapter,first:Number(m[3]||0),last:Number(m[4]||m[3]||0),ref:String(ref)};
 }
-const BIBLE_SOURCE='https://api.midvash.com';
+const BIBLE_SOURCE='/api/bible';
 const DEFAULT_CREDIT='Almeida 1911 (ALM1911) • Domínio público. Fonte: Midvash / github.com/damarals/biblias.';
 let reading={slug:'joao',chapter:3,first:0,last:0,ref:'',status:'idle',verses:[],credit:'',error:''},readingRequest=0,readingController=null;
 function normalizeBiblePayload(body,slug,chapter){
@@ -25,7 +25,7 @@ function normalizeBiblePayload(body,slug,chapter){
 }
 function bibleReader(){
  const opts=(items)=>items.map(b=>'<option value="'+b[1]+'" '+(b[1]===reading.slug?'selected':'')+'>'+esc(b[0])+'</option>').join('');
- return '<section class="card reader"><div class="eyebrow">Bíblia digital · Almeida 1911</div><h2 class="spaced">Leia a Palavra</h2><p class="muted small">66 livros, 1.189 capítulos. A consulta usa uma fonte online externa; apenas o livro e capítulo escolhidos são solicitados. Sua internet e o provedor podem registrar dados técnicos. O diário não é enviado.</p><div class="reader-fields"><label for="bible-book">Livro<select id="bible-book"><optgroup label="Antigo Testamento">'+opts(BOOKS.slice(0,39))+'</optgroup><optgroup label="Novo Testamento">'+opts(BOOKS.slice(39))+'</optgroup></select></label><label for="bible-chapter">Capítulo<input id="bible-chapter" type="number" min="1" max="'+bookBySlug(reading.slug)[2]+'" value="'+reading.chapter+'" inputmode="numeric"></label></div><button class="btn full" data-bible-load>'+ic('book')+' Ler capítulo</button><div id="reader-output" aria-live="polite">'+bibleOutput()+'</div></section>';
+ return '<section class="card reader"><div class="eyebrow">Bíblia digital · Almeida 1911</div><h2 class="spaced">Leia a Palavra</h2><p class="muted small">66 livros, 1.189 capítulos. A leitura usa uma fonte online externa, consultada pelo servidor do CAMINHO. Apenas o livro e capítulo escolhidos são solicitados à fonte. A hospedagem pode registrar acessos técnicos. O diário não é enviado.</p><div class="reader-fields"><label for="bible-book">Livro<select id="bible-book"><optgroup label="Antigo Testamento">'+opts(BOOKS.slice(0,39))+'</optgroup><optgroup label="Novo Testamento">'+opts(BOOKS.slice(39))+'</optgroup></select></label><label for="bible-chapter">Capítulo<input id="bible-chapter" type="number" min="1" max="'+bookBySlug(reading.slug)[2]+'" value="'+reading.chapter+'" inputmode="numeric"></label></div><button class="btn full" data-bible-load>'+ic('book')+' Ler capítulo</button><div id="reader-output" aria-live="polite">'+bibleOutput()+'</div></section>';
 }
 function bibleOutput(){
  if(reading.status==='idle')return '<p class="muted small spaced">Escolha um livro e capítulo. As 150 reflexões abaixo continuam disponíveis offline.</p>';
@@ -44,7 +44,7 @@ async function loadBible(slug,chapter,selection={}){
  reading={slug,chapter,first:selection.first||0,last:selection.last||0,ref:selection.ref||'',status:'loading',verses:[],credit:'',error:''};syncReader();refreshReading();
  const timer=setTimeout(()=>controller.abort(),10000);
  try{
-  const response=await fetch(BIBLE_SOURCE+'/v1/alm1911/'+encodeURIComponent(canonicalBook(slug)||slug)+'/'+chapter,{signal:controller.signal,credentials:'omit',referrerPolicy:'no-referrer'});
+  const response=await fetch(BIBLE_SOURCE+'/'+encodeURIComponent(canonicalBook(slug)||slug)+'/'+chapter,{signal:controller.signal,credentials:'omit',referrerPolicy:'no-referrer'});
   if(!response.ok)throw Error('Capítulo indisponível na fonte.');
   const parsed=normalizeBiblePayload(await response.json(),slug,chapter);
   if(id!==readingRequest)return;reading={...reading,...parsed,status:'ready'};

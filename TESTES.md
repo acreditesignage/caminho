@@ -29,3 +29,6 @@ Testes de API em armazenamento temporário para contas individuais, hashes, pap�
 
 ## Validação 0.7.0
 Adicionados testes de consistência de navegação, rotas, manifesto de cache e versão. A inicialização pelo comando node launch.js exige sucesso de npm test e registra o resultado em /health. O diagnóstico é técnico e não valida todos os fluxos da interface. Permanecem pendentes testes de navegação, armazenamento, instalação e áudio em aparelhos reais, revisão pastoral e validação dos pilotos com infraestrutura configurada.
+
+## Validação 0.8.0
+Catálogo do servidor comparado com os 66 livros e 1.189 capítulos do cliente. Testes simulados de respostas do fornecedor, atribuição, cache, revalidação ETag, capítulos inválidos e verificação do caminho de armazenamento. O fornecedor real retornou João 3 com 36 versículos e crédito de domínio público. Após publicar, confirmar o endpoint /api/bible/john/3 no próprio CAMINHO. O armazenamento montado requer validação real antes de liberar pilotos.
