@@ -35,3 +35,6 @@ Catálogo do servidor comparado com os 66 livros e 1.189 capítulos do cliente. 
 
 ## Validação 0.9.0
 Testes automatizados do preflight protegido incluem autenticação, origem, rejeição de corpos de requisição, leitura e escrita temporárias, remoção dos arquivos de teste, preservação do arquivo editorial existente, ausência de credenciais na resposta e ambiente incompleto. A validação real do volume depende de provisionamento e configuração do segredo pelo responsável; não confundir a simulação em diretório temporário com um teste do volume real. O bloqueio das telas restritas ainda requer teste de interação em aparelhos reais.
+
+## Validação 0.9.1
+A verificação de inicialização do armazenamento é executada depois da redução de privilégios. A saúde pública distingue ready, pending e not_run, sem dados privados. O teste HTTP de servidor iniciado diretamente espera not_run. O preflight administrativo continua protegido. A preparação não modifica arquivos de cadastro existentes.

@@ -62,3 +62,6 @@ O leitor consulta a API bíblica por meio do próprio servidor CAMINHO, em /api/
 
 ## Versão 0.9.0
 Em Mais > Revisão editorial, o botão Verificar infraestrutura consulta POST /api/admin/preflight com o código administrativo, mesmo quando os pilotos permanecem desativados. O servidor verifica a gravação e leitura de arquivos temporários separados, remove-os e informa somente estados booleanos. Não abre registros de pessoas, não cria contas e não chama a API de IA. Sessões locais de administração e contas são bloqueadas ao sair da tela, ocultar o aplicativo ou após até cinco minutos da última consulta bem-sucedida. Isso reduz a exposição local, mas não revoga códigos individuais no servidor.
+
+## Versão 0.9.1 — correção do volume
+Railway monta volumes com proprietário root. A configuração RAILWAY_RUN_UID=0 permite a preparação de /data/caminho na inicialização, antes de reduzir UID e GID para 1000. O servidor não deve rodar como root nesse ambiente. Após reduzir privilégios e executar os testes, grava, lê e remove arquivos temporários em ambos os caminhos de dados. /health informa storage=ready apenas se as duas verificações tiverem sucesso; não revela caminhos, credenciais ou registros. A configuração de conta, diretório e IA continua independente. Não habilitar cadastro real até revisão e validação.

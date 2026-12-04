@@ -30,3 +30,6 @@ Preparar volume persistente pequeno em /data, revisar custos e conferir permiss�
 3. Em Mais > Revisão editorial, informar o código e clicar Verificar infraestrutura. Confirmar OK nas duas gravações. A verificação não cria contas, não publica igrejas e não chama a IA.
 4. Somente após a revisão de privacidade, segurança e conteúdo, habilitar o painel editorial e validar com dados fictícios. Para contas, concluir também os testes de consentimento, revogação e exclusão. Não cadastrar pessoas reais antes disso.
 5. Configurar a IA separadamente com credenciais, modelo autorizado, código de acesso e orçamento do provedor. A indicação Configurada não comprova uma chamada real. Nunca compartilhar segredos em chats, commits ou links.
+
+## Correção do volume (0.9.1)
+Se o volume estiver montado e a gravação pendente, conferir as permissões descritas em https://docs.railway.com/volumes#permissions. Usar RAILWAY_RUN_UID=0 somente porque launch.js prepara a pasta dedicada e abandona privilégios antes de iniciar o servidor. Confirmar /health com storage=ready e repetir a verificação administrativa antes de habilitar os serviços.

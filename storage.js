@@ -8,7 +8,7 @@ function storageReady(file,basename,env=process.env){
   if(env.RAILWAY_PROJECT_ID||env.RAILWAY_ENVIRONMENT_ID||env.RAILWAY_VOLUME_MOUNT_PATH){if(env.RAILWAY_VOLUME_MOUNT_PATH!=='/data'||parent!=='/data/caminho'||fs.realpathSync('/data')!=='/data')return false}
   const stat=fs.lstatSync(file,{throwIfNoEntry:false});
   if(stat&&(!stat.isFile()||fs.realpathSync(file)!==path.resolve(file)))return false;
-  fs.accessSync(parent,fs.constants.W_OK);if(fs.existsSync(file))fs.accessSync(file,fs.constants.R_OK|fs.constants.W_OK);
+  fs.accessSync(parent,fs.constants.R_OK|fs.constants.W_OK|fs.constants.X_OK);if(fs.existsSync(file))fs.accessSync(file,fs.constants.R_OK|fs.constants.W_OK);
   return true;
  }catch{return false}
 }
@@ -20,6 +20,7 @@ function prepareRailwayStorage(env=process.env){
   fs.mkdirSync(directory,{recursive:true,mode:0o700});
   if(!fs.lstatSync(directory).isDirectory()||fs.realpathSync(directory)!==directory)return false;
   if(typeof process.getuid==='function'&&process.getuid()===0){fs.chownSync(directory,1000,1000);fs.chmodSync(directory,0o700)}
+  fs.accessSync(directory,fs.constants.R_OK|fs.constants.W_OK|fs.constants.X_OK);
   return true;
  }catch{return false}
 }
