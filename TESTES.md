@@ -26,3 +26,6 @@ Adicionados testes de catálogo de estudos, progresso local e restauração lega
 
 ## Validação 0.6.0
 Testes de API em armazenamento temporário para contas individuais, hashes, papéis, autorização específica, isolamento entre líderes, revogação, expiração, exclusão e desativação do piloto. Testes adicionais para identificadores canônicos dos livros bíblicos. A construção Docker executa npm test; o status de deploy isoladamente não demonstra o resultado de cada teste, nem valida uma chamada real do provedor bíblico. Nenhuma conta real é criada por esses testes. A validação em HTTPS, aparelhos reais e ambiente com volume persistente continua necessária.
+
+## Validação 0.7.0
+Adicionados testes de consistência de navegação, rotas, manifesto de cache e versão. A inicialização pelo comando node launch.js exige sucesso de npm test e registra o resultado em /health. O diagnóstico é técnico e não valida todos os fluxos da interface. Permanecem pendentes testes de navegação, armazenamento, instalação e áudio em aparelhos reais, revisão pastoral e validação dos pilotos com infraestrutura configurada.
