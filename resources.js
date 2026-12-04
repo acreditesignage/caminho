@@ -4,6 +4,9 @@ const BOOKS=[
 ['Mateus','mateus',28],['Marcos','marcos',16],['Lucas','lucas',24],['João','joao',21],['Atos','atos',28],['Romanos','romanos',16],['1 Coríntios','1-corintios',16],['2 Coríntios','2-corintios',13],['Gálatas','galatas',6],['Efésios','efesios',6],['Filipenses','filipenses',4],['Colossenses','colossenses',4],['1 Tessalonicenses','1-tessalonicenses',5],['2 Tessalonicenses','2-tessalonicenses',3],['1 Timóteo','1-timoteo',6],['2 Timóteo','2-timoteo',4],['Tito','tito',3],['Filemom','filemom',1],['Hebreus','hebreus',13],['Tiago','tiago',5],['1 Pedro','1-pedro',5],['2 Pedro','2-pedro',3],['1 João','1-joao',5],['2 João','2-joao',1],['3 João','3-joao',1],['Judas','judas',1],['Apocalipse','apocalipse',22]];
 const fold=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 const bookBySlug=slug=>BOOKS.find(b=>b[1]===slug);
+const BIBLE_CANONICAL=["genesis","exodus","leviticus","numbers","deuteronomy","joshua","judges","ruth","1-samuel","2-samuel","1-kings","2-kings","1-chronicles","2-chronicles","ezra","nehemiah","esther","job","psalms","proverbs","ecclesiastes","song-of-solomon","isaiah","jeremiah","lamentations","ezekiel","daniel","hosea","joel","amos","obadiah","jonah","micah","nahum","habakkuk","zephaniah","haggai","zechariah","malachi","matthew","mark","luke","john","acts","romans","1-corinthians","2-corinthians","galatians","ephesians","philippians","colossians","1-thessalonians","2-thessalonians","1-timothy","2-timothy","titus","philemon","hebrews","james","1-peter","2-peter","1-john","2-john","3-john","jude","revelation"];
+function canonicalBook(slug){const i=BOOKS.findIndex(b=>b[1]===slug);return i>=0?BIBLE_CANONICAL[i]:null}
+function matchesBibleBook(value,slug){if(typeof value!=='string'||!bookBySlug(slug))return false;const compact=x=>fold(x).replace(/[^a-z0-9]/g,'');const book=bookBySlug(slug);const aliases=[slug,book[0],canonicalBook(slug)];if(slug==='canticos')aliases.push('song of songs','canticle of canticles','songs','song','canticle');if(slug==='salmos')aliases.push('psalm');return aliases.some(a=>compact(a)===compact(value));}
 function parseBibleRef(ref){
  const s=fold(ref).replace(/^salmo\s/,'salmos ').replace(/^cantares\s/,'canticos ').replace(/^lamentacoes de jeremias\s/,'lamentacoes ');
  const m=s.match(/^(.+?)\s+(\d+)(?::(\d+)(?:[-–](\d+))?)?/);
@@ -14,7 +17,7 @@ const BIBLE_SOURCE='https://api.midvash.com';
 const DEFAULT_CREDIT='Almeida 1911 (ALM1911) • Domínio público. Fonte: Midvash / github.com/damarals/biblias.';
 let reading={slug:'joao',chapter:3,first:0,last:0,ref:'',status:'idle',verses:[],credit:'',error:''},readingRequest=0,readingController=null;
 function normalizeBiblePayload(body,slug,chapter){
- const d=body?.data;if(!d||d.version!=='alm1911'||Number(d.chapter)!==chapter||d.book!==slug)throw Error('A fonte retornou uma passagem diferente da solicitada.');
+ const d=body?.data;if(!d||d.version!=='alm1911'||Number(d.chapter)!==chapter||!matchesBibleBook(d.book,slug))throw Error('A fonte retornou uma passagem diferente da solicitada.');
  let verses=Array.isArray(d.verses)?d.verses.map((v,i)=>({n:typeof v==='object'&&Number.isInteger(v?.verse)?v.verse:i+1,text:typeof v==='string'?v:typeof v?.text==='string'?v.text:''})):typeof d.text==='string'?[{n:null,text:d.text}]:[];
  if(!verses.length||verses.some(v=>!v.text.trim())||verses.reduce((n,v)=>n+v.text.length,0)>50000)throw Error('A fonte não retornou um capítulo válido.');
  const credit=typeof body.meta?.copyright==='string'&&body.meta.copyright.trim()?body.meta.copyright:DEFAULT_CREDIT;
@@ -41,7 +44,7 @@ async function loadBible(slug,chapter,selection={}){
  reading={slug,chapter,first:selection.first||0,last:selection.last||0,ref:selection.ref||'',status:'loading',verses:[],credit:'',error:''};syncReader();refreshReading();
  const timer=setTimeout(()=>controller.abort(),10000);
  try{
-  const response=await fetch(BIBLE_SOURCE+'/v1/alm1911/'+slug+'/'+chapter,{signal:controller.signal,credentials:'omit',referrerPolicy:'no-referrer'});
+  const response=await fetch(BIBLE_SOURCE+'/v1/alm1911/'+encodeURIComponent(canonicalBook(slug)||slug)+'/'+chapter,{signal:controller.signal,credentials:'omit',referrerPolicy:'no-referrer'});
   if(!response.ok)throw Error('Capítulo indisponível na fonte.');
   const parsed=normalizeBiblePayload(await response.json(),slug,chapter);
   if(id!==readingRequest)return;reading={...reading,...parsed,status:'ready'};

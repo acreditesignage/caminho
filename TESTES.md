@@ -23,3 +23,6 @@ Testes adicionados para migração de dados, backup de pedidos e planos, autenti
 
 ## Validação 0.5.0
 Adicionados testes de catálogo de estudos, progresso local e restauração legada, autenticação administrativa, origem, autorização institucional, persistência em arquivo temporário e retirada de publicação. Os dados de teste são fictícios e isolados. O serviço deve permanecer com diretório e painel desativados até configurar volume e segredo e realizar validação real. A publicação no Railway não comprova funcionamento em todos os navegadores, revisão pastoral ou ativação do piloto de IA.
+
+## Validação 0.6.0
+Testes de API em armazenamento temporário para contas individuais, hashes, papéis, autorização específica, isolamento entre líderes, revogação, expiração, exclusão e desativação do piloto. Testes adicionais para identificadores canônicos dos livros bíblicos. A construção Docker executa npm test; o status de deploy isoladamente não demonstra o resultado de cada teste, nem valida uma chamada real do provedor bíblico. Nenhuma conta real é criada por esses testes. A validação em HTTPS, aparelhos reais e ambiente com volume persistente continua necessária.
