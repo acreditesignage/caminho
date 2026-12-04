@@ -34,7 +34,7 @@ function bibleOutput(){
  if(reading.status==='error')return '<div class="note warning spaced">'+esc(reading.error)+' <a href="https://www.bibliaalmeida.com/" target="_blank" rel="noopener noreferrer">Consultar a Bíblia Almeida em outra fonte.</a> As reflexões continuam disponíveis.</div>';
  const prev=reading.chapter>1||BOOKS.findIndex(b=>b[1]===reading.slug)>0;
  const next=reading.chapter<bookBySlug(reading.slug)[2]||BOOKS.findIndex(b=>b[1]===reading.slug)<BOOKS.length-1;
- return '<div class="reader-passage"><h2>'+esc(title)+'</h2>'+(reading.ref?'<p class="small muted">Referência do estudo: '+esc(reading.ref)+'. Confira também os capítulos seguintes quando a passagem continuar.</p>':'')+'<div class="row-actions"><button class="btn ghost" data-bible-step="-1" '+(prev?'':'disabled')+'>Anterior</button><button class="btn ghost" data-bible-step="1" '+(next?'':'disabled')+'>Próximo</button><button class="btn subtle" data-bible-speak>'+ic('audio')+' Ouvir / parar</button></div><div class="verses">'+reading.verses.map(v=>'<p class="verse '+(v.n!==null&&reading.first&&v.n>=reading.first&&v.n<=reading.last?'highlight':'')+'">'+(v.n!==null?'<sup>'+v.n+'</sup> ':'')+esc(v.text)+'</p>').join('')+'</div><p class="small muted source-credit">'+esc(reading.credit)+'</p></div>';
+ return '<div class="reader-passage"><h2>'+esc(title)+'</h2>'+(reading.ref?'<p class="small muted">Referência do estudo: '+esc(reading.ref)+'. Confira também os capítulos seguintes quando a passagem continuar.</p>':'')+'<div class="row-actions"><button class="btn ghost" data-bible-step="-1" '+(prev?'':'disabled')+'>Anterior</button><button class="btn ghost" data-bible-step="1" '+(next?'':'disabled')+'>Próximo</button><button class="btn subtle" data-bible-speak>'+ic('audio')+' Ouvir / parar</button><button class="btn ghost" data-narrator-settings>Trocar voz</button></div><div class="verses">'+reading.verses.map(v=>'<p class="verse '+(v.n!==null&&reading.first&&v.n>=reading.first&&v.n<=reading.last?'highlight':'')+'">'+(v.n!==null?'<sup>'+v.n+'</sup> ':'')+esc(v.text)+'</p>').join('')+'</div><p class="small muted source-credit">'+esc(reading.credit)+'</p></div>';
 }
 function refreshReading(){const target=document.querySelector('#reader-output');if(target)target.innerHTML=bibleOutput()}
 function syncReader(){const b=document.querySelector('#bible-book'),c=document.querySelector('#bible-chapter');if(b&&c){b.value=reading.slug;c.max=bookBySlug(reading.slug)[2];c.value=reading.chapter;}}
@@ -55,13 +55,7 @@ function openBibleRef(ref){const selection=parseBibleRef(ref);go('bible');if(sel
 function stepBible(delta){
  let i=BOOKS.findIndex(b=>b[1]===reading.slug),n=reading.chapter+delta;if(n<1){if(!i)return;i--;n=BOOKS[i][2]}else if(n>BOOKS[i][2]){if(i===BOOKS.length-1)return;i++;n=1}loadBible(BOOKS[i][1],n);
 }
-function speakBible(){
- if(reading.status!=='ready')return;if(!('speechSynthesis'in window))return toast('Leitura em voz não disponível neste navegador.');
- if(speaking){stopSpeech();return toast('Áudio interrompido.')}
- const chunks=[];let text='';for(const v of reading.verses){if(text.length+v.text.length>1600&&text){chunks.push(text);text=''}text+=(v.n?'Versículo '+v.n+'. ':'')+v.text+' ';}if(text)chunks.push(text);
- const id=readingRequest;let i=0;speaking=true;
- function play(){if(!speaking||id!==readingRequest)return;if(i>=chunks.length){speaking=false;return}const u=new SpeechSynthesisUtterance(chunks[i++]);u.lang='pt-BR';u.rate=.9;u.onend=play;u.onerror=()=>{speaking=false};speechSynthesis.speak(u)}play();toast('Leitura iniciada. Toque novamente para parar.');
-}
+function speakBible(){if(reading.status!=='ready')return;const title=bookBySlug(reading.slug)[0]+', capítulo '+reading.chapter+'.';if(playNarration(title+'\n'+reading.verses.map(v=>v.text.trim()).join(' '),'bible'))toast('Leitura iniciada. Toque novamente para parar.')}
 const MINISTRY=[
  {title:'Fundamentos: caráter antes do cargo',ref:'Gálatas 5:22-26',second:'1 Timóteo 3:1-13',focus:'O fruto do Espírito e a integridade têm prioridade sobre visibilidade, influência ou títulos.',study:'Examine como Paulo descreve maturidade e responsabilidade. Distingua dons de caráter: capacidade para servir não substitui uma vida íntegra.',practice:'Escolha uma atitude de serviço discreto e peça a alguém maduro uma avaliação sincera do seu caráter.'},
  {title:'Serviço apostólico',ref:'Atos 13:1-3',second:'Atos 14:21-23',focus:'A missão apostólica nas Escrituras envolve envio, proclamação, formação de comunidades e prestação de contas.',study:'Compare o envio de Barnabé e Saulo com o cuidado posterior pelas comunidades. Igrejas interpretam de formas diferentes a continuidade do título apostólico hoje.',practice:'Estude uma necessidade missionária da sua comunidade e converse com a liderança sobre uma forma responsável de ajudar.'},
@@ -80,3 +74,42 @@ const INVITES=[
 function publicAppUrl(){return location.origin+location.pathname}
 function evangelismPage(){return back('more','Mais')+titleBlock('Evangelismo digital','Compartilhe com respeito','Um convite pessoal pode abrir espaço para uma conversa.')+'<p class="note">Escolha uma mensagem, personalize antes de enviar e respeite a decisão da pessoa. Nenhum contato é importado, nenhuma mensagem é enviada automaticamente.</p><div class="stack section">'+INVITES.map(([title,msg],i)=>'<div class="card"><h3>'+esc(title)+'</h3><p class="spaced">'+esc(msg)+'</p><div class="row-actions"><a class="btn" href="https://wa.me/?text='+encodeURIComponent(msg+'\n\n'+publicAppUrl())+'" target="_blank" rel="noopener noreferrer">Abrir WhatsApp</a><button class="btn ghost" data-copy="'+esc(msg+'\n\n'+publicAppUrl())+'">Copiar convite</button></div></div>').join('')+'</div>'}
 async function shareLesson(id,day){const d=track(id)?.days[day-1];if(!d)return;const url=new URL(publicAppUrl());url.searchParams.set('j',id);url.searchParams.set('d',String(day));const text='CAMINHO: '+d.title+' • '+d.ref;try{if(navigator.share){await navigator.share({title:'CAMINHO',text,url:url.href});return}}catch(e){if(e.name==='AbortError')return}await copyText(text+'\n'+url.href)}
+
+
+/* Voz da leitura: conteúdo público, separado do assistente textual. */
+const VOICE_PREF_KEY='caminho-narrator-v1',VOICE_RATES=[.84,.94,1,1.08];
+const VOICE_SAMPLE='Que este momento de leitura seja uma oportunidade de encontrar paz, renovar a esperança e aprender a caminhar com Deus, um dia de cada vez.';
+let speechGeneration=0,speechKind='',activeUtterance=null,voiceSession=null;
+const voiceLang=v=>String(v?.lang||'').toLowerCase().replace(/_/g,'-');
+const voiceId=v=>String(v?.voiceURI||v?.name+'|'+v?.lang);
+function voiceRank(v){return (voiceLang(v)==='pt-br'?1000:voiceLang(v)==='pt'?700:100)+(/premium|enhanced|aprimorad[ao]|natural|neural|high.quality/.test(fold(v.name||''))?100:0)+(v.localService===true?20:0)+(v.default?1:0)}
+function portugueseVoices(items){const seen=new Set();return Array.from(items||[]).filter(v=>v&&/^pt(?:-|$)/.test(voiceLang(v))&&voiceId(v).length<=500).sort((a,b)=>voiceRank(b)-voiceRank(a)||String(a.name).localeCompare(String(b.name),'pt-BR')).filter(v=>{const id=voiceId(v);if(seen.has(id))return false;seen.add(id);return true})}
+function chooseVoice(items,id=''){const options=portugueseVoices(items);return options.find(v=>voiceId(v)===id)||options.find(v=>['pt-br','pt'].includes(voiceLang(v)))||null}
+function cleanVoicePrefs(p){return {voice:typeof p?.voice==='string'&&p.voice.length<=500?p.voice:'',rate:VOICE_RATES.includes(p?.rate)?p.rate:.94}}
+function voicePrefs(){if(voiceSession)return voiceSession;try{return cleanVoicePrefs(JSON.parse(localStorage.getItem(VOICE_PREF_KEY)||'null'))}catch{return cleanVoicePrefs(null)}}
+function voiceSynth(){return typeof window!=='undefined'&&window.speechSynthesis&&typeof window.SpeechSynthesisUtterance==='function'?window.speechSynthesis:null}
+function listNarrators(){try{return portugueseVoices(voiceSynth()?.getVoices()||[])}catch{return []}}
+function splitNarration(text,max=340){const chunks=[];for(const p of String(text||'').split(/\n+/)){let s=p.replace(/\s+/g,' ').trim();while(s.length>max){const sample=s.slice(0,max+1);let cut=0;for(const m of sample.matchAll(/[.!?;:]\s/g)){if(m.index>=max*.45)cut=m.index+m[0].length}if(!cut)cut=sample.lastIndexOf(' ',max);if(cut<=0)cut=max;chunks.push(s.slice(0,cut).trim());s=s.slice(cut).trim()}if(s)chunks.push(s)}return chunks}
+function cancelNarration(){speechGeneration++;speaking=false;speechKind='';activeUtterance=null;try{voiceSynth()?.cancel()}catch{}}
+function playNarration(text,kind='reading',prefs=voicePrefs()){
+ const synth=voiceSynth();if(!synth){toast('Leitura em voz não disponível neste navegador.');return false}
+ if(speaking&&speechKind===kind){cancelNarration();toast('Áudio interrompido.');return false}
+ cancelNarration();const chunks=splitNarration(text);if(!chunks.length)return false;
+ const settings=cleanVoicePrefs(prefs),voice=chooseVoice(listNarrators(),settings.voice),generation=speechGeneration;let index=0;speaking=true;speechKind=kind;
+ function nextPart(){
+  if(generation!==speechGeneration||!speaking)return;
+  if(index===chunks.length){speaking=false;speechKind='';activeUtterance=null;return}
+  try{const u=new window.SpeechSynthesisUtterance(chunks[index++]);activeUtterance=u;u.lang=voice?.lang||'pt-BR';if(voice)u.voice=voice;u.rate=settings.rate;u.pitch=1;
+  u.onend=()=>{if(generation===speechGeneration&&activeUtterance===u)nextPart()};
+  u.onerror=()=>{if(generation===speechGeneration&&activeUtterance===u){cancelNarration();toast('Não foi possível reproduzir esta voz. Experimente outra em Voz da leitura.')}};synth.speak(u)}
+  catch{if(generation===speechGeneration){cancelNarration();toast('Não foi possível iniciar a leitura em voz.')}}
+ }nextPart();return speaking
+}
+function narratorOptions(selected){return '<option value="">Automática · priorizar voz aprimorada brasileira</option>'+listNarrators().map(v=>'<option value="'+esc(voiceId(v))+'" '+(voiceId(v)===selected?'selected':'')+'>'+esc(String(v.name)+' ('+v.lang+')'+(v.localService===false?' · online':''))+'</option>').join('')}
+function narratorDialogPrefs(){return cleanVoicePrefs({voice:$('#narrator-voice')?.value||'',rate:Number($('#narrator-rate')?.value)})}
+function narratorHint(){const el=$('#narrator-hint');if(!el)return;const voices=listNarrators(),v=chooseVoice(voices,$('#narrator-voice')?.value||'');el.textContent=v?'Voz selecionada: '+v.name+'.':voices.length?'Escolha uma voz em português ou instale uma voz brasileira.':'O navegador ainda não disponibilizou a lista de vozes.'}
+function openNarratorSettings(){cancelNarration();if(!voiceSynth())return toast('Leitura em voz não disponível.');const p=voicePrefs();showDialog('Voz da leitura','<div class="care-form"><p>Escolha uma narração para a Bíblia e os devocionais.</p><label for="narrator-voice">Voz</label><select id="narrator-voice">'+narratorOptions(p.voice)+'</select><p id="narrator-hint" class="muted small" role="status"></p><label for="narrator-rate">Ritmo</label><select id="narrator-rate">'+[[.84,'Mais tranquilo'],[.94,'Calmo e natural'],[1,'Normal'],[1.08,'Mais rápido']].map(([n,label])=>'<option value="'+n+'" '+(p.rate===n?'selected':'')+'>'+label+'</option>').join('')+'</select><button class="btn ghost full" data-narrator-preview>'+ic('audio')+' Ouvir amostra / parar</button><button class="btn full" data-narrator-save>Usar esta voz</button><p class="muted small">A qualidade depende das vozes do aparelho. No iPhone, procure vozes aprimoradas de português (Brasil) em Ajustes > Acessibilidade > Conteúdo Falado ou Leitura e Fala. Vozes online podem depender da conexão e do provedor do navegador. Somente textos públicos são narrados. A IA permanece apenas por texto.</p></div>');narratorHint()}
+function refreshNarratorOptions(){const el=$('#narrator-voice');if(!el||!$('#dialog')?.open)return;const selected=el.value;el.innerHTML=narratorOptions(selected);el.value=listNarrators().some(v=>voiceId(v)===selected)?selected:'';narratorHint()}
+function previewNarrator(){playNarration(VOICE_SAMPLE,'preview',narratorDialogPrefs())}
+function applyNarrator(){voiceSession=narratorDialogPrefs();let saved=false;try{localStorage.setItem(VOICE_PREF_KEY,JSON.stringify(voiceSession));saved=true}catch{}cancelNarration();closeDialog();toast(saved?'Voz e ritmo salvos neste aparelho.':'Voz e ritmo selecionados nesta sessão.')}
+function initNarratorSettings(){const synth=voiceSynth();if(synth&&typeof synth.addEventListener==='function')synth.addEventListener('voiceschanged',refreshNarratorOptions);$('#dialog')?.addEventListener('close',()=>{if(speechKind==='preview')cancelNarration()})}

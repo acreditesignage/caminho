@@ -68,3 +68,6 @@ Railway monta volumes com proprietário root. A configuração RAILWAY_RUN_UID=0
 
 ## Versão 0.9.2
 Por decisão do responsável, o assistente bíblico de IA usa somente texto. Foram removidos os controles e a implementação de ditado, reconhecimento de fala e leitura de respostas de IA. A política de permissões do servidor bloqueia o microfone. A leitura em voz alta das passagens bíblicas e das lições (síntese do navegador, sem IA generativa) permanece separada. Nenhuma chave ou ativação de IA foi alterada.
+
+## Versão 0.9.3
+Bíblia e devocionais: seleção de voz em português, preferência automática por vozes aprimoradas brasileiras quando identificáveis, ajuste de ritmo e prévia. Preferências locais, sem contratação de serviço de voz. A qualidade depende das vozes do aparelho. A IA continua apenas por texto. A leitura bíblica não anuncia cada número de versículo.

@@ -1,5 +1,5 @@
 /* CAMINHO: lançamento público e diagnóstico de disponibilidade. */
-const RELEASE='0.9.2';
+const RELEASE='0.9.3';
 const LAUNCH_GROUPS=[
  {title:'Caminhe com Deus',description:'Práticas para o seu dia a dia.',items:[['bible','book','Minha Bíblia','Leitura de capítulos e estudos'],['plans','compass','Plano de leitura','7, 14 ou 30 dias'],['prayer','heart','Momento de oração','Orientações para orar'],['requests','heart','Pedidos de oração','Registro privado'],['journal','pen','Diário espiritual','Reflexões no aparelho'],['prayerweek','sun','Sete dias de oração','Simplicidade e comunhão']]},
  {title:'Aprenda e sirva',description:'Formação e serviço com fundamento bíblico.',items:[['school','book','Escola bíblica','12 estudos introdutórios'],['ministry','sprout','Escola ministerial','7 módulos de formação'],['guide','message','Guia de estudos','10 respostas gratuitas'],['assistant','message','Assistente bíblico','IA por texto · piloto restrito'],['evangelism','share','Evangelismo digital','Convites voluntários'],['missions','compass','Missões','Seis passos de serviço']]},
