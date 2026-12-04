@@ -32,3 +32,6 @@ Adicionados testes de consistência de navegação, rotas, manifesto de cache e 
 
 ## Validação 0.8.0
 Catálogo do servidor comparado com os 66 livros e 1.189 capítulos do cliente. Testes simulados de respostas do fornecedor, atribuição, cache, revalidação ETag, capítulos inválidos e verificação do caminho de armazenamento. O fornecedor real retornou João 3 com 36 versículos e crédito de domínio público. Após publicar, confirmar o endpoint /api/bible/john/3 no próprio CAMINHO. O armazenamento montado requer validação real antes de liberar pilotos.
+
+## Validação 0.9.0
+Testes automatizados do preflight protegido incluem autenticação, origem, rejeição de corpos de requisição, leitura e escrita temporárias, remoção dos arquivos de teste, preservação do arquivo editorial existente, ausência de credenciais na resposta e ambiente incompleto. A validação real do volume depende de provisionamento e configuração do segredo pelo responsável; não confundir a simulação em diretório temporário com um teste do volume real. O bloqueio das telas restritas ainda requer teste de interação em aparelhos reais.

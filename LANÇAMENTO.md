@@ -23,3 +23,10 @@ Os pilotos de IA, administração, contas e diretório permanecem desativados at
 
 ## Infraestrutura de dados (0.8.0)
 Preparar volume persistente pequeno em /data, revisar custos e conferir permissões de /data/caminho. Definir CAMINHO_COMMUNITY_FILE=/data/caminho/community.json e CAMINHO_ACCOUNTS_FILE=/data/caminho/accounts.json. Manter CAMINHO_COMMUNITY_ENABLED, CAMINHO_ACCOUNTS_ENABLED e CAMINHO_AI_ENABLED como false até configurar os respectivos segredos e concluir os testes e revisões. A chave administrativa deve ser criada por meio seguro; nunca incluí-la em commits, documentação ou mensagens públicas.
+
+## Verificação antes de habilitar os pilotos (0.9.0)
+1. Revisar e aprovar o provisionamento do volume de 100 MB no Railway. Pode haver cobrança de armazenamento.
+2. Gerar um segredo administrativo aleatório com um gerenciador de senhas (mínimo 32 caracteres), definir CAMINHO_ADMIN_ACCESS apenas nas variáveis protegidas do serviço e manter as três flags de ativação desabilitadas.
+3. Em Mais > Revisão editorial, informar o código e clicar Verificar infraestrutura. Confirmar OK nas duas gravações. A verificação não cria contas, não publica igrejas e não chama a IA.
+4. Somente após a revisão de privacidade, segurança e conteúdo, habilitar o painel editorial e validar com dados fictícios. Para contas, concluir também os testes de consentimento, revogação e exclusão. Não cadastrar pessoas reais antes disso.
+5. Configurar a IA separadamente com credenciais, modelo autorizado, código de acesso e orçamento do provedor. A indicação Configurada não comprova uma chamada real. Nunca compartilhar segredos em chats, commits ou links.
