@@ -1,0 +1,16 @@
+# Validacao da versao 0.1.0
+
+- `npm test`: aprovado, 5 jornadas, 150 licoes, 10 respostas curadas e manifesto/arquivos PWA.
+- Servidor Node: rota de saude e nove rotas de arquivos testadas com cliente HTTP, respostas 200.
+- Chromium: interface HTML autonoma renderizada em tamanhos de celular (390 x 844) e desktop (1280 x 850). Testados: navegacao, listagem de 30 dias, conclusao de lição, progresso, criacao/edicao/exclusao de diario, tratamento de texto como texto (nao HTML executavel), busca biblica, guia, exportacao JSON e exclusao de dados. Sem erros JavaScript durante esses fluxos.
+- Restricao: o navegador de teste bloqueou a navegacao HTTP local por politica administrativa. Na validacao da interface, o armazenamento foi simulado em memoria. Persistencia real entre sessoes, cache/offline do service worker, instalacao em aparelhos fisicos e sintese de voz ainda precisam de teste em ambiente HTTPS.
+- Nao houve publicacao externa nem conexao com uma API de IA. Conteudo inicial nao passou por revisao pastoral independente.
+
+# Validacao da versao 0.2.0
+
+- `npm test`: aprovado, 150 licoes e 10 guias preservados.
+- Testes Node: mesclagem de progresso, deduplicacao, anotacao mais recente, arquivos invalidos e restauracao repetida; aprovados.
+- Service worker: testes em ambiente simulado (VM), incluindo cache dos nove recursos, navegacao offline, limpeza apenas do cache do aplicativo e exclusao de rotas externas; aprovados.
+- Servidor HTTP real: 11 rotas, cabecalhos CSP, HEAD, healthcheck, rejeicao de POST e arquivos nao publicos; aprovados.
+- Corrigido o redesenho integral ao perder/recuperar conexao, que podia apagar texto ainda nao salvo.
+- Pendente: teste de interface da restauracao em navegador real, persistencia em aparelhos reais, instalacao e offline em HTTPS, revisao pastoral, deploy e integracao de IA.
