@@ -14,3 +14,6 @@
 - Servidor HTTP real: 11 rotas, cabecalhos CSP, HEAD, healthcheck, rejeicao de POST e arquivos nao publicos; aprovados.
 - Corrigido o redesenho integral ao perder/recuperar conexao, que podia apagar texto ainda nao salvo.
 - Pendente: teste de interface da restauracao em navegador real, persistencia em aparelhos reais, instalacao e offline em HTTPS, revisao pastoral, deploy e integracao de IA.
+
+## Validação 0.3.0
+Testes automatizados incluem catálogo bíblico, interpretação de referências, validação de respostas simuladas, módulos, compartilhamento, sintaxe do aplicativo, cache offline e rotas. A resposta de capítulos do provedor real, navegador em iOS/Android, áudio e links WhatsApp exigem validação funcional em produção; não confundir testes simulados com verificação de rede real. O Dockerfile exige testes aprovados para concluir a construção.
