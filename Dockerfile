@@ -5,4 +5,4 @@ ENV NODE_ENV=production
 USER node
 RUN npm test
 EXPOSE 8080
-CMD ["node", "server.js"]
+CMD ["node", "launch.js"]
