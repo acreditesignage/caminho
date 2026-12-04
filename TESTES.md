@@ -38,3 +38,6 @@ Testes automatizados do preflight protegido incluem autenticação, origem, reje
 
 ## Validação 0.9.1
 A verificação de inicialização do armazenamento é executada depois da redução de privilégios. A saúde pública distingue ready, pending e not_run, sem dados privados. O teste HTTP de servidor iniciado diretamente espera not_run. O preflight administrativo continua protegido. A preparação não modifica arquivos de cadastro existentes.
+
+## Validação 0.9.2
+Testes automatizados verificam que a interface de IA preserva a pergunta escrita e o consentimento, que não contém controles nem funções de voz, e que o servidor envia a política microphone=(). A leitura bíblica e das lições continua separada. A API de IA permanece dependente de credenciais e validação real.

@@ -1,6 +1,15 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),http=require('node:http');
 const {createAssistant,config,safeEqual,validQuestion,extractText}=require('./assistant-server');
 const app=fs.readFileSync('app.js','utf8'),ctx=vm.createContext({});
+const care=fs.readFileSync('care.js','utf8');
+assert.doesNotMatch(care,/SpeechRecognition|SpeechSynthesisUtterance|speechSynthesis|assistant-voice-consent|data-assistant-dictate|data-assistant-speak|stopDictation|speakAssistant|dictateQuestion/);
+assert.doesNotMatch(app,/stopDictation|assistantDictate|assistantSpeak/);
+const textUi=vm.createContext({back:()=>'',titleBlock:(...parts)=>parts.join(' '),esc:x=>String(x)});
+vm.runInContext(care+'\nglobalThis.result=assistantPage();',textUi);
+assert.match(textUi.result,/Perguntas e respostas por texto/);
+assert.match(textUi.result,/id="assistant-question"/);
+assert.match(textUi.result,/id="assistant-consent"/);
+assert.doesNotMatch(textUi.result,/data-assistant-(speak|dictate)|microfone|áudio|ditado/);
 vm.runInContext(fs.readFileSync('content.js','utf8')+'\n'+app.slice(app.indexOf('const defaults='),app.indexOf('let canPersist='))+'\nglobalThis.api={sanitizeState,mergeBackup,planProgress,TRACKS}',ctx);
 const {sanitizeState,mergeBackup,planProgress,TRACKS}=ctx.api,id=TRACKS[0].id;
 const prayer={id:'a',title:'Teste',text:'Pedido fictício',updated:1,answered:false};
