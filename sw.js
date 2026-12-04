@@ -1,4 +1,4 @@
-const CACHE='caminho-v0.8.0';
+const CACHE='caminho-v0.9.0';
 const ASSETS=['./','./index.html','./style.css','./app.js','./content.js','./resources.js','./care.js','./community.js','./accounts.js','./launch-ui.js','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/maskable-512.png'];
 const assetURLs=new Set(ASSETS.map(s=>new URL(s,self.registration.scope).href));
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS.map(s=>new Request(new URL(s,self.registration.scope),{cache:'reload'}))))));
