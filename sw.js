@@ -1,5 +1,5 @@
-const CACHE='caminho-v0.3.0';
-const ASSETS=['./','./index.html','./style.css','./app.js','./content.js','./resources.js','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/maskable-512.png'];
+const CACHE='caminho-v0.4.0';
+const ASSETS=['./','./index.html','./style.css','./app.js','./content.js','./resources.js','./care.js','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/maskable-512.png'];
 const assetURLs=new Set(ASSETS.map(s=>new URL(s,self.registration.scope).href));
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS.map(s=>new Request(new URL(s,self.registration.scope),{cache:'reload'}))))));
 // Allow existing pages to finish with their original release; the new worker activates after they close.

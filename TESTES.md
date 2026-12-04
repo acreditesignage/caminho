@@ -17,3 +17,6 @@
 
 ## Validação 0.3.0
 Testes automatizados incluem catálogo bíblico, interpretação de referências, validação de respostas simuladas, módulos, compartilhamento, sintaxe do aplicativo, cache offline e rotas. A resposta de capítulos do provedor real, navegador em iOS/Android, áudio e links WhatsApp exigem validação funcional em produção; não confundir testes simulados com verificação de rede real. O Dockerfile exige testes aprovados para concluir a construção.
+
+## Validação 0.4.0
+Testes adicionados para migração de dados, backup de pedidos e planos, autenticação e consentimento do piloto, origem, limites de chamadas e integração simulada de IA. O Dockerfile executa npm test. Ainda é necessária validação real em navegadores e aparelhos, revisão pastoral, integração real com IA após configuração, e verificação da privacidade antes de qualquer acompanhamento compartilhado. Não há painel administrativo autenticado ou sincronização nesta versão.
