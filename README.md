@@ -1,0 +1,41 @@
+# CAMINHO - versao 0.2.0
+
+**Encontre. Retorne. Cresca. Sirva.**
+
+PWA em portugues brasileiro, com cinco jornadas de 30 dias: conhecer Jesus, novo convertido, retorno, proposito e ministerio. Cada uma tem referencias biblicas, reflexao original, pratica e oracao. Conteudo inicial para revisao teologica e pastoral. As diversas tradicoes cristas podem interpretar passagens e ministerios de formas diferentes.
+
+## Executar localmente
+
+Requer Node.js 20 ou superior. Nao ha dependencias externas, nem chave de API.
+
+```sh
+npm test
+npm start
+```
+
+Abra http://localhost:8080. O service worker funciona em localhost e HTTPS. Na primeira visita com internet, aguarde a instalacao do cache antes de testar offline. No iPhone, abra o endereco HTTPS no Safari e escolha Compartilhar > Adicionar a Tela de Inicio. No Android, use a opcao de instalacao do Chrome quando disponivel.
+
+## Publicar
+
+Crie um repositorio separado (por exemplo, `caminho`), envie os arquivos da pasta e conecte-o ao Railway ou a outro provedor HTTPS. O Dockerfile e railway.json configuram o servidor Node, porta dinamica PORT e healthcheck /health. Nao e preciso banco de dados para esta versao. Tambem pode hospedar os arquivos estaticos (index.html, style.css, app.js, content.js, sw.js, manifest.webmanifest e icons/), por HTTPS, em uma pasta consistente. Ao atualizar, altere a versao do cache em sw.js. O service worker aguarda o fechamento das abas da versao anterior para ativar a nova versao; depois, reabra o aplicativo. O projeto Railway caminho foi criado no workspace acreditesignage. A publicacao deve ser confirmada no ambiente de producao.
+
+## Disponivel agora
+
+- 5 jornadas e 150 licoes, com progresso local independente por jornada.
+- Reflexao em destaque, indice pesquisavel de referencias e temas biblicos, 10 respostas de estudo curadas, momento de oracao.
+- Leitura por voz sintetica do proprio navegador, quando suportada (a disponibilidade offline depende da voz instalada).
+- Diario com criacao, edicao, exclusao, exportacao e restauracao local de registros e progresso. Sem cadastro, sem conta em nuvem, sem analytics.
+- Manifesto PWA, icones, service worker para estudos offline, compartilhamento e instrucoes de instalacao.
+
+## Limites e seguranca
+
+O indice biblico nao inclui o texto integral de uma traducao. O usuario precisa de uma Biblia para ler as passagens. Integrar uma traducao licenciada ou em dominio publico, conferindo direitos e qualidade textual, e uma etapa posterior. O guia e baseado em respostas escritas e busca por palavras-chave: nao e IA generativa, nao da profecias e nao certifica chamados. O diario usa localStorage, sem criptografia, e nao sincroniza entre dispositivos. A exportacao e JSON sem criptografia para backup manual. A restauracao une o progresso e preserva a anotacao mais recente quando os identificadores coincidem; backups antigos podem reintroduzir registros apagados. Guarde os arquivos com seguranca e nao compartilhe dados pessoais. O compartilhamento depende de suporte do navegador. A limpeza do navegador apaga os dados. A hospedagem pode manter logs tecnicos. Nao solicite relatos de terceiros nem informacoes de alta sensibilidade; revise privacidade, protecao de menores, seguranca, LGPD e conteudo pastoral antes da abertura publica.
+
+## Proximas etapas
+
+1. Validar os estudos com liderancas de diferentes tradicoes, a interface com usuarios voluntarios e a instalacao em Android/iOS reais.
+2. Publicar piloto HTTPS; obter feedback sem coletar relatos espirituais por padrao.
+3. Integrar texto biblico autorizado, busca e leitura por livro/capitulo/versiculo.
+4. Assistente de estudos com IA por texto e voz: backend, referencias verificaveis, privacidade, moderacao, protecao de menores, orientacao em crises e limites explicitos. Sem profecias, diagnósticos espirituais ou substituicao de atendimento pastoral/profissional. Nao expor chaves de API ao cliente.
+5. Conta opcional e sincronizacao segura somente com consentimento e controles de exclusao/exportacao; diario privado por padrao. Avaliar riscos antes de enviar conteudo sensivel ao servidor.
+6. Pedidos de oracao e conexao com comunidades, escola ministerial ampliada e painel pastoral, com compartilhamento granular e voluntario; canais de denuncia e verificacao de liderancas. Nao publicar pedidos nem entregar dados a igrejas sem autorizacao explicita.
