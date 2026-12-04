@@ -20,3 +20,6 @@ Testes automatizados incluem catálogo bíblico, interpretação de referências
 
 ## Validação 0.4.0
 Testes adicionados para migração de dados, backup de pedidos e planos, autenticação e consentimento do piloto, origem, limites de chamadas e integração simulada de IA. O Dockerfile executa npm test. Ainda é necessária validação real em navegadores e aparelhos, revisão pastoral, integração real com IA após configuração, e verificação da privacidade antes de qualquer acompanhamento compartilhado. Não há painel administrativo autenticado ou sincronização nesta versão.
+
+## Validação 0.5.0
+Adicionados testes de catálogo de estudos, progresso local e restauração legada, autenticação administrativa, origem, autorização institucional, persistência em arquivo temporário e retirada de publicação. Os dados de teste são fictícios e isolados. O serviço deve permanecer com diretório e painel desativados até configurar volume e segredo e realizar validação real. A publicação no Railway não comprova funcionamento em todos os navegadores, revisão pastoral ou ativação do piloto de IA.
